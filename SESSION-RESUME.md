@@ -1,6 +1,6 @@
 # Session resume
 
-Notes for picking this work up again. Last updated 2026-11-11.
+Notes for picking this work up again. Last updated 2026-11-24.
 
 ## Where things stand
 
@@ -29,5 +29,7 @@ Notes for picking this work up again. Last updated 2026-11-11.
 - The release runs through `release-it` with `@release-it/keep-a-changelog`, which needs a `## [Unreleased]` section in `CHANGELOG.md`.
 - npm asks for a 2FA one-time password. The publish answers with HTTP 202 and the version takes about 90 seconds to show up, so do not retry: a second attempt fails with `Cannot publish over previously staged version`.
 - The `Publish plugin to NPM` workflow in `.github/workflows/release.yml` is disabled, so a push to `main` does not publish anything.
-- TypeScript is held at `6.0.3`: `typescript-eslint` 8.72 needs a version below 6.1.0.
+- TypeScript is held at `6.0.3`: `typescript-eslint` 8.74 still needs a version below 6.1.0 (TypeScript 7 support there is only for `7.1` dev/beta builds), and `@astrojs/check` 0.9.12 in `demo/` accepts only `^5 || ^6`.
+- Dependencies were updated on 2026-11-24 with a 3-day release-age cooldown: `typescript-eslint` went to `8.73.0` (not `8.74.0`, a day old) and `release-it` stayed at `21.1.2` (`21.1.3` was two days old). Both are safe to take in the next pass.
+- The four `pnpm.overrides` in `package.json` are redundant as of that date: `eslint`, `@eslint/config-array` and `typescript-estree` already require `minimatch ^11`, and `get-uri` requires `basic-ftp ^6.2.4`.
 - `demo/` is a standalone project; run pnpm there with `--ignore-workspace`.

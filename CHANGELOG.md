@@ -5,6 +5,7 @@
 ### Changed
 
 - Documented that `detect404` needs the component on a custom 404 page, and that `autoEvents` only covers links present on a full page load (not after client-side navigation with `<ClientRouter />`).
+- Upgraded the `astro` dependency from `7.4.10` to `7.4.13`.
 
 ## [0.5.0] - 2026-11-10
 
