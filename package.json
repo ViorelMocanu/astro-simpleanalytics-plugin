@@ -67,7 +67,7 @@
     "upd": "pnpm update --latest --recursive --interactive --verbose --ignore-scripts=false --include=optional && cd demo && pnpm update --latest --recursive --interactive --verbose --ignore-scripts=false --include=optional && cd .. && pnpm install"
   },
   "dependencies": {
-    "astro": "7.4.13"
+    "astro": "7.4.14"
   },
   "devDependencies": {
     "@commitlint/cli": "21.2.4",
@@ -81,7 +81,7 @@
     "husky": "9.1.7",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
-    "release-it": "21.1.2",
+    "release-it": "21.2.0",
     "typescript": "6.0.3"
   },
   "commitlint": {
@@ -89,18 +89,11 @@
       "@commitlint/config-conventional"
     ]
   },
-  "pnpm": {
-    "overrides": {
-      "eslint>minimatch": "^11.0.1",
-      "@eslint/config-array>minimatch": "^11.0.1",
-      "@typescript-eslint/typescript-estree>minimatch": "^11.0.1",
-      "get-uri>basic-ftp": "^6.2.1"
-    }
-  },
   "engines": {
     "node": ">=22.23.4",
     "pnpm": ">=8"
   },
+  "packageManager": "pnpm@10.34.10",
   "publishConfig": {
     "access": "public"
   },

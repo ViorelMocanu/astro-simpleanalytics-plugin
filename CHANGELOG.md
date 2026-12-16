@@ -5,7 +5,12 @@
 ### Changed
 
 - Documented that `detect404` needs the component on a custom 404 page, and that `autoEvents` only covers links present on a full page load (not after client-side navigation with `<ClientRouter />`).
-- Upgraded the `astro` dependency from `7.4.10` to `7.4.13`.
+
+### Security
+
+- `getSimpleAnalyticsStats()` and `buildSimpleAnalyticsStatsUrl()` now throw an error when `path` contains a `.` or `..` segment. Before, a path like `/../other-site.com` sent the request, with your API key, for the stats of another website.
+- Upgraded the `astro` dependency from `7.4.10` to `7.4.14`, which fixes three moderate advisories in Astro.
+- Updated the development dependencies and moved the `pnpm` overrides to `pnpm-workspace.yaml`; `pnpm audit` reports no known vulnerabilities in this repository. Sites that install the plugin still get `css-what` 7 through Astro's `svgo`, with three moderate advisories, until `svgo` releases a fix; Astro only loads `svgo` when a site turns on its SVG optimizer.
 
 ## [0.5.0] - 2026-11-10
 

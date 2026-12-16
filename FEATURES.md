@@ -462,6 +462,6 @@ These are all the available options:
 | `version`  | The version of the Stats API (defaults to `6`).                                                                  |
 | `apiKey`   | Your API key, which is only needed for private websites.                                                         |
 
-The helper throws an error when the request fails. If you only need the URL of the request, use `buildSimpleAnalyticsStatsUrl()` with the same options.
+The helper throws an error when the request fails, and when `path` contains a `.` or `..` segment. If you only need the URL of the request, use `buildSimpleAnalyticsStatsUrl()` with the same options.
 
 **WARNING:** Public websites work without credentials. If your website is private, [create an API key](https://docs.simpleanalytics.com/api/authenticate) and read it from a server-only environment variable. Never use your API key in a client-side script, because it would be visible to all your visitors.

@@ -1,3 +1,15 @@
 onlyBuiltDependencies:
   - esbuild
   - sharp
+
+# Overrides live here, not in package.json: pnpm 12 ignores
+# pnpm.overrides in package.json, so Dependabot dropped them from its PRs.
+overrides:
+  # release-it 21.2.0 pins undici 7.30.2 (advisories, fixed in 7.30.4).
+  # Remove when release-it requires undici 7.30.4 or later.
+  release-it>undici: ^7.30.4
+  # svgo 4.1.0 requires css-what ^7 and css-select ^6 (advisories in css-what,
+  # domutils and dom-serializer). Remove when svgo allows the fixed majors
+  # (svg/svgo PR 2357), here and in demo/pnpm-workspace.yaml.
+  svgo>css-select: ^7.0.0
+  svgo>css-what: ^8.1.0

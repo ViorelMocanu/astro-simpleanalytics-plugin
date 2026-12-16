@@ -1,0 +1,12 @@
+# Makes demo/ its own pnpm root, so its overrides apply. Run pnpm here
+# without --ignore-workspace (that flag skips this file).
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+
+overrides:
+  # svgo 4.1.0 requires css-what ^7 and css-select ^6 (advisories in css-what,
+  # domutils and dom-serializer). Remove when svgo allows the fixed majors
+  # (svg/svgo PR 2357), here and in the root pnpm-workspace.yaml.
+  svgo>css-select: ^7.0.0
+  svgo>css-what: ^8.1.0

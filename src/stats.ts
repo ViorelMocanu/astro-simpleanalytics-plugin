@@ -136,7 +136,7 @@ export interface SimpleAnalyticsStats {
  *
  * @param {SimpleAnalyticsStatsOptions} options - The website and the data you want to get.
  * @returns {string} The URL of the Stats API request.
- * @throws {Error} If the hostname, the limit or a metadata key is invalid.
+ * @throws {Error} If the hostname, the path, the limit or a metadata key is invalid.
  *
  * @example
  * const url = buildSimpleAnalyticsStatsUrl({
@@ -160,9 +160,16 @@ export function buildSimpleAnalyticsStatsUrl(
     throw new Error("The Stats API limit must be a number from 1 to 1000");
   }
 
-  const path = options.path
-    ? `/${options.path.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/")}`
-    : "";
+  let path = "";
+  if (options.path) {
+    // encodeURIComponent() leaves "." and ".." as they are, and the URL would
+    // resolve them, so a path could reach the stats of another website.
+    const segments = options.path.replace(/^\/+/, "").split("/");
+    if (segments.some((segment) => segment === "." || segment === "..")) {
+      throw new Error("Invalid path for the Stats API");
+    }
+    path = `/${segments.map(encodeURIComponent).join("/")}`;
+  }
   const params = new URLSearchParams();
   params.set(
     "version",
