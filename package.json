@@ -75,7 +75,7 @@
     "@release-it/keep-a-changelog": "8.0.1",
     "@typescript-eslint/eslint-plugin": "8.73.0",
     "@typescript-eslint/parser": "8.73.0",
-    "astro": "7.4.14",
+    "astro": "7.5.1",
     "eslint": "10.15.0",
     "eslint-plugin-astro": "3.2.1",
     "eslint-plugin-jsx-a11y": "6.10.2",
