@@ -12,10 +12,6 @@ overrides:
 importers:
 
   .:
-    dependencies:
-      astro:
-        specifier: 7.4.14
-        version: 7.4.14(@types/node@25.3.5)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1)
     devDependencies:
       '@commitlint/cli':
         specifier: 21.2.4
@@ -32,6 +28,9 @@ importers:
       '@typescript-eslint/parser':
         specifier: 8.73.0
         version: 8.73.0(eslint@10.15.0(jiti@2.7.0))(typescript@6.0.3)
+      astro:
+        specifier: 7.4.14
+        version: 7.4.14(@types/node@25.3.5)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.1)
       eslint:
         specifier: 10.15.0
         version: 10.15.0(jiti@2.7.0)

@@ -4,12 +4,13 @@ Notes for picking this work up again. Last updated 2026-12-16.
 
 ## Where things stand
 
-- 2026-12-16: a security pass (uncommitted when this was written) on top of `7bd9c60`, which was itself not yet pushed. It added the `path` check to the Stats API helper, moved the overrides to `pnpm-workspace.yaml`, pinned `packageManager` to `pnpm@10.34.10`, upgraded `astro` to `7.4.14` and `release-it` to `21.2.0`, and deleted `.github/workflows/release.yml`.
+- 2026-12-16: a security pass, committed and pushed as `b29a589`. It added the `path` check to the Stats API helper, moved the overrides to `pnpm-workspace.yaml`, pinned `packageManager` to `pnpm@10.34.10`, upgraded `astro` to `7.4.14` and `release-it` to `21.2.0`, and deleted `.github/workflows/release.yml`.
+- 2026-12-16, uncommitted when this was written: `astro` moved from `dependencies` (exact `7.4.14`) to `peerDependencies` (`^7.0.0`), with `7.4.14` kept in `devDependencies`. Decided by Viorel after spovedanie.ro needed an override to drop the plugin's second Astro copy; spovedanie.ro removes that override once the release is on npm.
 - npm `latest` is `0.5.0` (tag `v0.5.0` at `cc024e1`, GitHub release published).
 - `0.5.0` added the embed script v12 options (`detect404`, `pings`, `referrer`), the automated events script (`autoEvents*` props) and the Stats API helper (`src/stats.ts`).
-- `pnpm audit` reports 0 vulnerabilities in the root and in `demo/`. Sites that install the plugin still get `css-what` 7 (3 moderate advisories) through Astro's `svgo`, since overrides are not published; it clears once `svgo` ships svg/svgo PR 2357.
-- Do not merge Dependabot PRs 243 and 244: they were built with pnpm 12, which dropped the old `package.json` overrides.
-- The last `/simplify` run (2026-12-16) covered `157a154` to the uncommitted security pass; the commit that holds that pass is the base for the next run.
+- `pnpm audit` reports 0 vulnerabilities in the root and in `demo/`. `css-what` 7 (3 moderate advisories) comes with Astro's own `svgo`; once `astro` is a peer, that is the site's Astro, not the plugin's. Remove the svgo overrides here once `svgo` ships svg/svgo PR 2357.
+- PR 244 closed by itself after the push. PR 243 (astro 7.5.1) was rebuilt with pnpm 10.34.10 and keeps the overrides; with `astro` as a peer it only changes the dev copy.
+- The last `/simplify` run (2026-12-16) covered `157a154` to `b29a589`; `b29a589` is the base for the next run.
 
 ## Verified live (spovedanie.ro, plugin 0.5.0)
 
@@ -21,10 +22,9 @@ Notes for picking this work up again. Last updated 2026-12-16.
 
 ## Left for later
 
-1. **0.5.1 patch release.** `## [Unreleased]` in `CHANGELOG.md` holds the `path` check of the Stats API helper (a security fix), `astro` `7.4.14`, and the notes on the limits of `detect404` and `autoEvents`. None of it is on npm yet.
-2. **0.6.0: `astro` as a peer dependency.** Today every site gets a second, pinned copy of `astro` from the plugin. Moving it to `peerDependencies` (`^7.0.0`) plus a `devDependency` was tested on a copy on 2026-12-16 (one `astro` copy, sample site builds) but changes the install contract, so it waits for a minor release.
-3. **Live test of inline events.** `data-simple-event` is documented in the README but was never tested on a live site. It needs an element with that attribute on a deployed page, a click from a real browser, and a check of the event in the stats.
-4. **Automated events after soft navigation.** Not fixed, only documented. A fix would have to re-attach the listeners on `astro:page-load`, which the upstream script does not expose; worth checking the Simple Analytics changelog before building anything.
+1. **0.6.0 release.** `## [Unreleased]` in `CHANGELOG.md` holds the `astro` peer dependency (breaking: sites on Astro 6 or older get an npm `ERESOLVE`), the `path` check of the Stats API helper (a security fix), and the notes on the limits of `detect404` and `autoEvents`. None of it is on npm yet. Choose minor (not patch) in release-it, because of the breaking change. Tested on 2026-12-16 with the packed plugin: sites on Astro 7.0.0 and 7.5.2 install one Astro copy and build.
+2. **Live test of inline events.** `data-simple-event` is documented in the README but was never tested on a live site. It needs an element with that attribute on a deployed page, a click from a real browser, and a check of the event in the stats.
+3. **Automated events after soft navigation.** Not fixed, only documented. A fix would have to re-attach the listeners on `astro:page-load`, which the upstream script does not expose; worth checking the Simple Analytics changelog before building anything.
 
 ## Things to know before the next release
 

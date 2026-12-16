@@ -66,8 +66,8 @@
     "preview": "astro preview",
     "upd": "pnpm update --latest --recursive --interactive --verbose --ignore-scripts=false --include=optional && cd demo && pnpm update --latest --recursive --interactive --verbose --ignore-scripts=false --include=optional && cd .. && pnpm install"
   },
-  "dependencies": {
-    "astro": "7.4.14"
+  "peerDependencies": {
+    "astro": "^7.0.0"
   },
   "devDependencies": {
     "@commitlint/cli": "21.2.4",
@@ -75,6 +75,7 @@
     "@release-it/keep-a-changelog": "8.0.1",
     "@typescript-eslint/eslint-plugin": "8.73.0",
     "@typescript-eslint/parser": "8.73.0",
+    "astro": "7.4.14",
     "eslint": "10.15.0",
     "eslint-plugin-astro": "3.2.1",
     "eslint-plugin-jsx-a11y": "6.10.2",

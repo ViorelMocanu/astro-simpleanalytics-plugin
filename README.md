@@ -35,6 +35,8 @@ yarn add astro-simpleanalytics-plugin
 npm install astro-simpleanalytics-plugin
 ```
 
+The plugin uses the Astro version of your project (Astro 7, as a peer dependency), so it does not install a second copy of Astro.
+
 ## ✨ Usage
 
 You then need to import `astro-simpleanalytics-plugin` and then use the `<SimpleAnalytics />` component and add the desired properties to it. This will render out the tags in the location you place the `<SimpleAnalytics />` component in. We suggest using your layout from the `./layouts` folder (e.g. `./layouts/Layout.astro` and/or other equivalent layouts), just before the closing `</body>` tag.
