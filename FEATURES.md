@@ -6,6 +6,7 @@
   - [✅ Option: Loading Analytics in all environments ♾️](https://github.com/ViorelMocanu/astro-simpleanalytics-plugin/blob/main/FEATURES.md#user-content--option-loading-analytics-in-all-environments-️)
   - [✅ Option: Integrate with `@astrojs/partytown` 🎉](https://github.com/ViorelMocanu/astro-simpleanalytics-plugin/blob/main/FEATURES.md#user-content--option-integrate-with-astrojspartytown-)
   - [✅ Option: Light version script 🪶](https://github.com/ViorelMocanu/astro-simpleanalytics-plugin/blob/main/FEATURES.md#user-content--option-light-version-script-)
+  - [✅ Option: Hash mode](https://github.com/ViorelMocanu/astro-simpleanalytics-plugin/blob/main/FEATURES.md#user-content--option-hash-mode)
   - [✅ Option: Do Not Track (DNT) 🛑](https://github.com/ViorelMocanu/astro-simpleanalytics-plugin/blob/main/FEATURES.md#user-content--option-do-not-track-dnt-)
   - [✅ Option: Group multiple domains 🥪](https://github.com/ViorelMocanu/astro-simpleanalytics-plugin/blob/main/FEATURES.md#user-content--option-group-multiple-domains-)
   - [✅ Option: Bypass Ad Blockers 🪙](https://github.com/ViorelMocanu/astro-simpleanalytics-plugin/blob/main/FEATURES.md#user-content--option-bypass-ad-blockers-)
@@ -38,6 +39,7 @@ These are all the available parameter options for this plugin where you choose t
   allEnvironments={false}        {/* (false | true) */}
   partytown={false}              {/* (false | true) */}
   light={false}                  {/* (false | true) */}
+  hashMode={false}               {/* (false | true) */}
   collectDNT={false}             {/* (false | true) */}
   strictUTMs={false}             {/* (false | true) */}
   allowParams={undefined}        {/* (undefined | string) */}
@@ -145,6 +147,16 @@ The features missing from the **lighter** script are:
 - ❌ Ignore DNT
 
 Read more details about this feature in the [official documentation](https://docs.simpleanalytics.com/light).
+
+## ✅ Option: Hash mode
+
+By default, Simple Analytics strips everything after a `?` or `#` in page URLs to avoid collecting sensitive data. If your site uses hash-based routing (for example `example.com/#about`), enable [hash mode](https://docs.simpleanalytics.com/hash-mode) so hash changes are tracked as separate page views (query parameters after `?` are still stripped):
+
+```Astro
+<SimpleAnalytics hashMode={true} />
+```
+
+This does not work with the [light version of the script](#-option-light-version-script-).
 
 ## ✅ Option: Do Not Track (DNT) 🛑
 

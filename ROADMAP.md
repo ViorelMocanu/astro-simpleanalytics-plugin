@@ -10,7 +10,7 @@
 - [x] Add additional features: [embed chart on your site](https://docs.simpleanalytics.com/embed-chart-on-your-site).
 - [ ] SimpleAnalytics positive review
 - [ ] Submit it to the [Astro Integrations page](https://astro.build/integrations/?search=&categories%5B%5D=analytics).
-- [ ] Add additional features from the Simple Analytics script: [hash mode](https://docs.simpleanalytics.com/hash-mode).
+- [x] Add additional features from the Simple Analytics script: [hash mode](https://docs.simpleanalytics.com/hash-mode).
 - [ ] Add additional features from the Simple Analytics script: [overwrite path](https://docs.simpleanalytics.com/overwrite-path).
 - [ ] (optional) Upgrade to an Astro [Integration](https://docs.astro.build/en/reference/integrations-reference/).
 - [ ] Add additional features: [custom events](https://docs.simpleanalytics.com/events).
