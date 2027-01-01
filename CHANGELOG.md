@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `hashMode` prop on `SimpleAnalytics` (`data-mode="hash"`) to track hash-based routing page views.
+
 ### Changed
 
 - **BREAKING:** `astro` is now a peer dependency (`^7.0.0`) instead of an exact dependency, so your site uses its own Astro and no longer gets a second, older copy from the plugin. Sites need Astro 7; on Astro 6 or older, npm stops the install with a peer dependency error.

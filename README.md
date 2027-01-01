@@ -69,6 +69,7 @@ These are all the available parameter options for this plugin where you choose t
   allEnvironments={false}        {/* (false | true) */}
   partytown={false}              {/* (false | true) */}
   light={false}                  {/* (false | true) */}
+  hashMode={false}               {/* (false | true) */}
   collectDNT={false}             {/* (false | true) */}
   strictUTMs={false}             {/* (false | true) */}
   allowParams={undefined}        {/* (undefined | string) */}
